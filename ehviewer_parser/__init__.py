@@ -1,5 +1,3 @@
-"""ehviewer-parser: Pure Python parser for Ehviewer .ehviewer metadata."""
-
 import re
 from dataclasses import asdict, dataclass
 
@@ -165,7 +163,6 @@ def parse_spider_info(text: str) -> SpiderInfo:
 
 
 def natural_key(name: str) -> list[object]:
-    """Split string into integer and string segments for natural sorting."""
     return [int(part) if part.isdigit() else part.casefold() for part in re.split(r"(\d+)", name)]
 
 

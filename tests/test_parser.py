@@ -16,7 +16,6 @@ def test_strip_gid_prefix_with_gid():
     assert strip_gid_prefix("12345-12345-My Gallery", gid=12345) == "My Gallery"
     assert strip_gid_prefix("12345", gid=12345) == ""
     assert strip_gid_prefix("", gid=12345) == ""
-    # Should not strip if gid doesn't match
     assert strip_gid_prefix("99999-My Gallery", gid=12345) == "99999-My Gallery"
 
 
@@ -116,35 +115,28 @@ token333
 
 
 def test_parse_spider_info_errors():
-    # Empty string
     with pytest.raises(ValueError, match="empty .ehviewer"):
         parse_spider_info("")
 
-    # Unsupported version
     with pytest.raises(ValueError, match="unsupported SpiderInfo version"):
         parse_spider_info("VERSION3\n0\n1\ntok\n0\n0\n1\n")
 
-    # Incomplete header
     with pytest.raises(ValueError, match="malformed VERSION1 header"):
         parse_spider_info("VERSION1\n0\n1\ntok\n")
 
-    # Malformed fields
     with pytest.raises(ValueError, match="malformed VERSION1 header fields"):
         parse_spider_info("VERSION1\nnothex\n1\ntok\n0\n0\n0\n1\n")
 
-    # Invalid gid / token
     with pytest.raises(ValueError, match="invalid start_page, gid, or token"):
         parse_spider_info("VERSION1\n0\n0\ntok\n0\n0\n0\n1\n")
     with pytest.raises(ValueError, match="invalid start_page, gid, or token"):
         parse_spider_info("VERSION1\n0\n100\ninvalid token!\n0\n0\n0\n1\n")
 
-    # Invalid pages
     with pytest.raises(ValueError, match="invalid page counts"):
         parse_spider_info("VERSION1\n0\n100\ntok\n0\n0\n0\n0\n")
     with pytest.raises(ValueError, match="invalid page counts"):
         parse_spider_info(f"VERSION1\n0\n100\ntok\n0\n0\n0\n{MAX_PAGES + 1}\n")
 
-    # Invalid preview_per_page in VERSION2
     with pytest.raises(ValueError, match="invalid preview_per_page"):
         parse_spider_info("VERSION2\n0\n100\ntok\n0\n0\n-1\n1\n")
 
@@ -170,7 +162,6 @@ not_an_int ptoken
     assert len(info.page_entries) == 2
     assert info.page_entries[0] == SpiderPageEntry(0, "tok0")
     assert info.page_entries[1] == SpiderPageEntry(1, "tok1")
-    # Check warning messages
     warnings_text = "\n".join(info.warnings)
     assert "duplicate page index 0" in warnings_text
     assert "page index 99 out of range" in warnings_text
