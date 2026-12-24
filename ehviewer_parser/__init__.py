@@ -9,13 +9,6 @@ _TOKEN = re.compile(r"^[A-Za-z0-9]+$")
 
 
 def strip_gid_prefix(name: str, gid: int | str | None = None) -> str:
-    """Strip leading GID prefix(es) from a title or directory/file name.
-
-    If gid is provided, strictly and iteratively strips leading occurrences of
-    f"{gid}-", f"{gid}_", or f"{gid} " to avoid corrupting genuine titles that
-    start with numbers. If gid is None, iteratively strips generic leading
-    numbers followed by a delimiter ("-", "_", or whitespace).
-    """
     if not name:
         return ""
     s = str(name).strip()
@@ -73,7 +66,6 @@ class SpiderInfo:
 
 
 def parse_spider_info(text: str) -> SpiderInfo:
-    """Parse Ehviewer SpiderInfo v1/v2 without discarding recoverable entries."""
     lines = text.splitlines()
     while lines and not lines[-1].strip():
         lines.pop()
@@ -85,8 +77,6 @@ def parse_spider_info(text: str) -> SpiderInfo:
     version2 = marker == "VERSION2"
     version = "VERSION2" if version2 else "VERSION1"
     offset = 1 if marker in {"VERSION1", "VERSION2"} else 0
-    # Both formats carry the same physical header fields. VERSION1 ignores
-    # previewPerPage, while VERSION2 stores it.
     field_count = 7
     if len(lines) < offset + field_count:
         raise ValueError(f"malformed {version} header")

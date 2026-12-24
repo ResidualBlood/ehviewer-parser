@@ -5,6 +5,7 @@ Pure Python library for parsing Ehviewer `.ehviewer` SpiderInfo metadata files a
 ## Features
 
 - Parse Ehviewer SpiderInfo `VERSION1` and `VERSION2` files without external dependencies.
+  Both versions have seven header lines after the version marker; `VERSION1` still carries the sixth one (`previewPerPage`), but its value is ignored and `preview_per_page` is `None`.
 - Fault-tolerant parsing with structured warnings for malformed or incomplete entries.
 - Utility functions for gallery directory handling:
   - `strip_gid_prefix`: Strip leading GID prefixes from gallery names/folders.

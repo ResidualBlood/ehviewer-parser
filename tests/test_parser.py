@@ -83,7 +83,7 @@ tokenXYZ789
 """
     info = parse_spider_info(raw)
     assert info.version == "VERSION2"
-    assert info.start_page == 10  # 0xa
+    assert info.start_page == 10
     assert info.gid == 20002
     assert info.token == "tokenXYZ789"
     assert info.mode == 1
